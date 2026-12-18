@@ -1,0 +1,70 @@
+STORE_ADDR=x docker compose -f test/e2e/testdata/docker-compose.yaml --profile etcd --profile postgres down -v --remove-orphans
+ Container apisix-config-store-e2e-apisix2-1 Stopping 
+ Container apisix-config-store-e2e-upstream-1 Stopping 
+ Container apisix-config-store-e2e-etcd-1 Stopping 
+ Container apisix-config-store-e2e-apisix1-1 Stopping 
+ Container apisix-config-store-e2e-upstream-1 Stopped 
+ Container apisix-config-store-e2e-upstream-1 Removing 
+ Container apisix-config-store-e2e-upstream-1 Removed 
+ Container apisix-config-store-e2e-apisix2-1 Stopped 
+ Container apisix-config-store-e2e-apisix2-1 Removing 
+ Container apisix-config-store-e2e-apisix2-1 Removed 
+ Container apisix-config-store-e2e-etcd-1 Stopped 
+ Container apisix-config-store-e2e-etcd-1 Removing 
+ Container apisix-config-store-e2e-etcd-1 Removed 
+ Container apisix-config-store-e2e-apisix1-1 Stopped 
+ Container apisix-config-store-e2e-apisix1-1 Removing 
+ Container apisix-config-store-e2e-apisix1-1 Removed 
+ Network apisix-config-store-e2e_default Removing 
+ Network apisix-config-store-e2e_default Removed 
+STORE_ADDR=etcd:2379 docker compose -f test/e2e/testdata/docker-compose.yaml --profile etcd up -d --build --wait
+ Network apisix-config-store-e2e_default Creating 
+ Network apisix-config-store-e2e_default Created 
+ Container apisix-config-store-e2e-upstream-1 Creating 
+ Container apisix-config-store-e2e-etcd-1 Creating 
+ Container apisix-config-store-e2e-apisix2-1 Creating 
+ Container apisix-config-store-e2e-apisix1-1 Creating 
+ Container apisix-config-store-e2e-apisix2-1 Created 
+ Container apisix-config-store-e2e-etcd-1 Created 
+ Container apisix-config-store-e2e-upstream-1 Created 
+ Container apisix-config-store-e2e-apisix1-1 Created 
+ Container apisix-config-store-e2e-apisix1-1 Starting 
+ Container apisix-config-store-e2e-apisix2-1 Starting 
+ Container apisix-config-store-e2e-upstream-1 Starting 
+ Container apisix-config-store-e2e-etcd-1 Starting 
+ Container apisix-config-store-e2e-apisix2-1 Started 
+ Container apisix-config-store-e2e-apisix1-1 Started 
+ Container apisix-config-store-e2e-upstream-1 Started 
+ Container apisix-config-store-e2e-etcd-1 Started 
+ Container apisix-config-store-e2e-apisix1-1 Waiting 
+ Container apisix-config-store-e2e-apisix2-1 Waiting 
+ Container apisix-config-store-e2e-etcd-1 Waiting 
+ Container apisix-config-store-e2e-upstream-1 Waiting 
+ Container apisix-config-store-e2e-upstream-1 Healthy 
+ Container apisix-config-store-e2e-apisix1-1 Healthy 
+ Container apisix-config-store-e2e-apisix2-1 Healthy 
+ Container apisix-config-store-e2e-etcd-1 Healthy 
+STORE_ADDR=etcd:2379 BACKEND=etcd go test -tags=e2e -count=1 -v ./test/e2e/...
+=== RUN   TestRouteLifecycle
+--- PASS: TestRouteLifecycle (3.61s)
+=== RUN   TestConcurrentPatchNoLostUpdates
+    e2e_test.go:89: 2/10 concurrent PATCHes succeeded
+--- PASS: TestConcurrentPatchNoLostUpdates (0.04s)
+=== RUN   TestRouteTTLExpires
+--- PASS: TestRouteTTLExpires (11.62s)
+=== RUN   TestDeleteSurvivesStoreRestart
+--- PASS: TestDeleteSurvivesStoreRestart (13.60s)
+=== RUN   TestWatchReconnectNoMissedUpdates
+--- PASS: TestWatchReconnectNoMissedUpdates (5.05s)
+=== RUN   TestResyncAfterCompaction
+--- PASS: TestResyncAfterCompaction (0.40s)
+=== RUN   TestChangesDuringInstanceStartup
+--- PASS: TestChangesDuringInstanceStartup (6.22s)
+=== RUN   TestKeepAliveUnsupported
+    e2e_test.go:233: only runs with BACKEND=postgres
+--- SKIP: TestKeepAliveUnsupported (0.00s)
+=== RUN   TestDatabaseErrorIsNotEmptyResult
+    e2e_test.go:258: only runs with BACKEND=postgres
+--- SKIP: TestDatabaseErrorIsNotEmptyResult (0.00s)
+PASS
+ok  	github.com/prasunsrivastav123-lang/apisix-config-store/test/e2e	43.557s

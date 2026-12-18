@@ -1,0 +1,27 @@
+# APISIX configuration shared by both test instances.
+# STORE_ADDR is set by docker-compose: etcd:2379 or config-store:2379.
+apisix:
+  node_listen: 9080
+
+deployment:
+  role: traditional
+  role_traditional:
+    config_provider: etcd
+  admin:
+    admin_key_required: true
+    admin_key:
+      - name: admin
+        key: e2e-admin-key-0123456789abcdef   # must match adminKey in helpers_test.go
+        role: admin
+    allow_admin:
+      - 0.0.0.0/0
+  etcd:
+    host:
+      - "http://${{STORE_ADDR}}"
+    prefix: /apisix
+    timeout: 30
+
+# Setting the plugin list replaces APISIX's defaults. server-info is left out
+# on purpose: it renews a lease with keepalive, which v1 does not support.
+plugins:
+  - proxy-rewrite
